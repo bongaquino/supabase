@@ -1,12 +1,6 @@
 # 🎪 Supabase Sandbox - Complete Backend Solution
 
-**By: [Bong Aquino](https://github.com/bongaquino)**
-
 A comprehensive demonstration of Supabase's full-stack capabilities featuring authentication, real-time database operations, and a professional e-commerce-style product catalog.
-
-> **Developer**: Bong Aquino  
-> **GitHub**: [@bongaquino](https://github.com/bongaquino)  
-> **Project**: Enterprise-grade backend solution showcase
 
 ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
@@ -16,8 +10,7 @@ A comprehensive demonstration of Supabase's full-stack capabilities featuring au
 
 ## 🚀 Live Demo
 
-**URL:** [Live Demo](https://github.com/bongaquino/supabase)  
-**Developer:** Bong Aquino
+**Repository:** [GitHub](https://github.com/bongaquino/supabase)
 
 **Demo Features:**
 - 61+ premium products with realistic data
@@ -575,7 +568,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Documentation**: [Supabase Docs](https://supabase.com/docs)
 - **Community**: [Supabase Discord](https://discord.supabase.com)
 - **Issues**: [GitHub Issues](https://github.com/bongaquino/supabase/issues)
-- **Developer**: [Bong Aquino](https://github.com/bongaquino)
 
 ## 🗺️ Roadmap
 
@@ -593,6 +585,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**Made with ❤️ by [Bong Aquino](https://github.com/bongaquino) | Powered by Supabase**
+**Powered by Supabase | [View Source](https://github.com/bongaquino/supabase)**
 
 > *This project demonstrates the power of modern full-stack development with Supabase, showcasing how quickly you can build enterprise-grade applications with authentication, real-time features, and scalable database operations.*
