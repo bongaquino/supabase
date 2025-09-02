@@ -95,9 +95,47 @@ A comprehensive demonstration of Supabase's full-stack capabilities featuring au
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js 16+ and npm
-- A Supabase account ([Sign up here](https://supabase.com))
-- Git for version control
+
+#### System Requirements
+- **Operating System**: macOS, Windows 10+, or Linux
+- **Node.js**: Version 16.0 or higher ([Download here](https://nodejs.org))
+- **npm**: Version 7+ (comes with Node.js) or **Yarn** 1.22+
+- **Git**: For version control ([Download here](https://git-scm.com))
+- **Modern Browser**: Chrome, Firefox, Safari, or Edge (latest versions)
+
+#### Development Environment
+- **Code Editor**: VS Code, WebStorm, or your preferred editor
+- **Terminal/Command Line**: bash, zsh, or PowerShell
+- **Memory**: At least 4GB RAM (8GB+ recommended for smooth development)
+- **Storage**: ~500MB for project dependencies
+
+#### Required Accounts & Services
+- **GitHub Account**: For repository access ([Sign up here](https://github.com))
+- **Supabase Account**: For backend services ([Sign up here](https://supabase.com))
+- **AWS Account** (Optional): For Amplify deployment ([Sign up here](https://aws.amazon.com))
+
+#### Local Development Tools (Recommended)
+- **NVM** (Node Version Manager): For managing Node.js versions
+  ```bash
+  # macOS/Linux
+  curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | bash
+  
+  # Windows
+  # Download from: https://github.com/coreybutler/nvm-windows
+  ```
+- **GitHub CLI** (Optional): For repository management
+  ```bash
+  # macOS
+  brew install gh
+  
+  # Windows
+  winget install GitHub.cli
+  ```
+
+#### Browser Extensions (Optional but Helpful)
+- **React Developer Tools**: For debugging React components
+- **Redux DevTools**: If using Redux for state management
+- **JSON Viewer**: For API response formatting
 
 ### 1. Clone the Repository
 ```bash
@@ -138,6 +176,127 @@ npm run dev
 ```
 
 Visit [http://localhost:3000](http://localhost:3000) to see your application!
+
+## 🛠️ Local Development Troubleshooting
+
+### Common Setup Issues
+
+#### Node.js Version Issues
+```bash
+# Check your Node.js version
+node --version
+
+# If version is below 16.0, update Node.js
+# Using NVM (recommended):
+nvm install 18
+nvm use 18
+
+# Or download from nodejs.org
+```
+
+#### npm Installation Issues
+```bash
+# Clear npm cache
+npm cache clean --force
+
+# Delete node_modules and reinstall
+rm -rf node_modules package-lock.json
+npm install
+
+# Alternative: Use Yarn
+npm install -g yarn
+yarn install
+```
+
+#### Environment Variables Not Loading
+```bash
+# Verify .env.local exists and has correct values
+cat .env.local
+
+# Restart development server after changes
+npm run dev
+```
+
+#### Port 3000 Already in Use
+```bash
+# Find process using port 3000
+lsof -ti :3000
+
+# Kill the process (replace PID with actual number)
+kill -9 PID
+
+# Or use different port
+npm run dev -- -p 3001
+```
+
+#### Supabase Connection Issues
+1. **Check Environment Variables**: Ensure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are correct
+2. **Verify Supabase Project**: Make sure your Supabase project is active
+3. **Test Connection**: Run `node test-connection.js` to verify connectivity
+4. **Check Network**: Ensure no firewall blocking Supabase endpoints
+
+### Performance Optimization for Older Machines
+
+#### For 2016 MacBook or Similar
+```bash
+# Reduce memory usage during build
+export NODE_OPTIONS="--max-old-space-size=4096"
+
+# Use npm instead of yarn (lighter)
+npm install
+
+# Close other applications during development
+# Disable unused browser extensions
+```
+
+#### Development Server Options
+```bash
+# Faster refresh (disable some features)
+npm run dev -- --fast-refresh
+
+# Reduce bundle size in development
+npm run dev -- --experimental-build-cache
+```
+
+### Local Testing Checklist
+
+Before demonstrating to others, verify these work locally:
+
+#### ✅ **Basic Functionality**
+- [ ] **Server Starts**: `npm run dev` runs without errors
+- [ ] **Homepage Loads**: http://localhost:3000 displays correctly
+- [ ] **Demo Page**: http://localhost:3000/demo shows product catalog
+- [ ] **Authentication**: User can register/login successfully
+
+#### ✅ **Supabase Integration**
+- [ ] **Connection Test**: `node test-connection.js` passes
+- [ ] **Products Load**: 61+ products display in demo page
+- [ ] **Real-time Works**: Adding products shows live updates
+- [ ] **Search Function**: Product search filters correctly
+
+#### ✅ **Performance & UX**
+- [ ] **Fast Loading**: Pages load within 2-3 seconds
+- [ ] **Responsive Design**: Works on desktop, tablet, mobile
+- [ ] **No Console Errors**: Browser console shows no red errors
+- [ ] **Smooth Interactions**: Buttons and forms respond quickly
+
+#### ✅ **Data Verification**
+```bash
+# Quick data check
+node test-products.js
+
+# Expected output: 61 products listed
+# No connection errors
+```
+
+#### ✅ **Build Test** (Optional but Recommended)
+```bash
+# Test production build
+npm run build
+npm start
+
+# Verify production version works at http://localhost:3000
+```
 
 ## 📊 Demo Data
 
@@ -293,26 +452,84 @@ const { data, error } = await supabase
 
 ## 🚀 Deployment
 
-### Deploy to Vercel (Recommended)
+### Deploy to AWS Amplify (Recommended)
 
-1. **Push to GitHub**:
+1. **Push to GitHub** (if not already done):
 ```bash
 git add .
-git commit -m "Initial commit"
+git commit -m "Deploy to AWS Amplify"
 git push origin main
 ```
 
-2. **Connect Vercel**:
+2. **Connect AWS Amplify**:
+   - Go to [AWS Amplify Console](https://console.aws.amazon.com/amplify/)
+   - Click "Get Started" under "Deploy"
+   - Choose "GitHub" as your repository service
+   - Connect your GitHub account and select `bongaquino/supabase`
+   - Choose the `main` branch
+
+3. **Build Settings**:
+   AWS Amplify will auto-detect Next.js. Verify the build settings:
+   ```yaml
+   version: 1
+   frontend:
+     phases:
+       preBuild:
+         commands:
+           - npm ci
+       build:
+         commands:
+           - npm run build
+     artifacts:
+       baseDirectory: .next
+       files:
+         - '**/*'
+     cache:
+       paths:
+         - node_modules/**/*
+   ```
+
+4. **Environment Variables in AWS Amplify**:
+   - Go to App Settings → Environment variables
+   - Add the following variables:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+   ```
+   - ⚠️ **Security**: Do NOT add `SUPABASE_SERVICE_ROLE_KEY` in production
+
+5. **Deploy**:
+   - Click "Save and deploy"
+   - AWS Amplify will build and deploy your app
+   - You'll get a live URL like: `https://main.d123abc456.amplifyapp.com`
+
+### Advanced AWS Amplify Features
+
+#### Custom Domain (Optional)
+1. **Add Custom Domain**:
+   - Go to App Settings → Domain management
+   - Add your custom domain (e.g., `supabase-demo.yourdomain.com`)
+   - AWS will provide SSL certificate automatically
+
+#### Branch Deployments
+- **Feature Branches**: Connect different branches for staging environments
+- **Preview Deployments**: Automatic deployments for pull requests
+- **Production/Staging**: Separate environments for development workflow
+
+#### Performance Optimization
+- **Global CDN**: Built-in CloudFront distribution
+- **Caching**: Automatic static asset caching
+- **Compression**: Gzip compression enabled by default
+
+### Alternative: Deploy to Vercel
+
+1. **Connect Vercel**:
    - Go to [vercel.com](https://vercel.com)
    - Import your GitHub repository
    - Add environment variables
    - Deploy!
 
-3. **Environment Variables in Vercel**:
-   - Add all variables from `.env.local`
-   - Exclude `SUPABASE_SERVICE_ROLE_KEY` for security
-
-### Deploy to Netlify
+### Alternative: Deploy to Netlify
 
 1. **Build the project**:
 ```bash
@@ -320,8 +537,7 @@ npm run build
 ```
 
 2. **Deploy**:
-   - Drag `out` folder to Netlify
-   - Or connect your GitHub repository
+   - Connect your GitHub repository
    - Add environment variables in site settings
 
 ## 🤝 Contributing
@@ -351,7 +567,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Supabase Team** - For the amazing backend-as-a-service platform
 - **Next.js Team** - For the excellent React framework
 - **Tailwind CSS** - For the utility-first CSS framework
-- **Vercel** - For seamless deployment platform
+- **AWS Amplify** - For enterprise-grade hosting and deployment platform
+- **GitHub** - For version control and collaboration platform
 
 ## 📞 Support
 
